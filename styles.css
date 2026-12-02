@@ -101,10 +101,10 @@ img { max-width: 100%; display: block; }
   padding: 4px 12px; font-weight: 800; margin-left: 8px; display: inline-block;
 }
 /* Hiệu ứng nhấp nháy rõ: nhãn giảm giá + nút mua ngay */
-.blink { animation: ribbonPulse 1s ease-in-out infinite; }
+.blink { animation: ribbonPulse .9s ease-in-out infinite; }
 @keyframes ribbonPulse {
   0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 rgba(245,197,66,0); }
-  50% { transform: scale(1.18); opacity: .75; box-shadow: 0 0 22px rgba(245,197,66,1); }
+  50% { transform: scale(1.15); opacity: .2; box-shadow: 0 0 24px rgba(245,197,66,1); }
 }
 .btn-cta { position: relative; overflow: hidden; animation: ctaPulse 1.6s ease-in-out infinite; }
 @keyframes ctaPulse {
