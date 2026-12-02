@@ -93,9 +93,9 @@ function restartSlideTimer() {
   clearInterval(slideTimer);
   slideTimer = setInterval(() => showSlide(currentSlide + 1), 4000);
 }
-document.getElementById("slidePrev").addEventListener("click", () => showSlide(currentSlide - 1));
-document.getElementById("slideNext").addEventListener("click", () => showSlide(currentSlide + 1));
-thumbs.forEach((t) => t.addEventListener("click", () => showSlide(+t.dataset.slide)));
+document.getElementById("slidePrev").addEventListener("click", () => { clearInterval(slideTimer); showSlide(currentSlide - 1); });
+document.getElementById("slideNext").addEventListener("click", () => { clearInterval(slideTimer); showSlide(currentSlide + 1); });
+thumbs.forEach((t) => t.addEventListener("click", () => { clearInterval(slideTimer); showSlide(+t.dataset.slide); }));
 restartSlideTimer();
 
 // Đếm ngược — 1 đồng hồ duy nhất, cập nhật mọi chỗ cùng lúc
