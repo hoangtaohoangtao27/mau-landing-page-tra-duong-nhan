@@ -11,9 +11,14 @@ như bản gốc.
   thumbnail, tự chạy 4 giây. 2 ảnh dưới giữ nguyên (thanh-phan, pha-tra).
 - Khung giá: nền đỏ viền vàng kiểu mẫu, giữ sạch số v2 (115k / gạch 175k /
   giảm 34% tính thật — không lấy lại chữ "giảm 53%" sai của mẫu).
-- Hiệu ứng nhấp nháy: nhãn "GIẢM 34%" và nút MUA NGAY nhấp sáng nhẹ.
+- Hiệu ứng nhấp nháy: nhãn "Giảm 34%" nhấp nháy tắt-bật rõ (hiện 0,55 giây,
+  ẩn 0,45 giây, lặp mỗi giây); nút MUA NGAY có vệt sáng trắng quét qua.
+- Nền khung giá: đỏ đậm + họa tiết góc vàng vẽ lại bằng SVG (4 góc, mỗi góc
+  3 đường góc vuông vàng lồng nhau) + hộp viền vàng mỏng bên trong.
+- Nhãn "Giảm 34%" canh giữa theo chiều dọc với giá 115.000đ.
 - Pop-up người mua: chuyển lên góc trái phía trên (dưới thanh sticky).
-- Nút liên hệ nổi: Facebook bên trái, Zalo bên phải (như mẫu).
+- Nút liên hệ nổi dạng logo tròn: Facebook (chữ "f" trắng) bên trái,
+  Zalo (chữ "Z" trắng) bên phải (như mẫu).
   Liên hệ thật của chủ mẫu: Zalo 0799998458, Facebook
   facebook.com/hoangtaochiasekienthuc — người tải mẫu về dùng thì thay
   bằng liên hệ của mình trong `script.js` mục CONFIG.
