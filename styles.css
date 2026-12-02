@@ -189,10 +189,11 @@ img { max-width: 100%; display: block; }
 footer { background: var(--red); color: #fff; padding: 28px 16px; text-align: center; }
 .float-btn {
   position: fixed; bottom: 12px; z-index: 30;
-  display: block; text-align: center; text-decoration: none; color: #fff;
-  font-weight: 700; font-size: .85rem; border-radius: 24px; padding: 10px 14px;
-  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%; padding: 0;
+  text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,.3);
 }
+.float-btn svg { display: block; }
 .float-left { left: 12px; }
 .float-right { right: 12px; }
 .float-btn.facebook { background: #1877f2; }
