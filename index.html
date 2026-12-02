@@ -21,7 +21,23 @@
 <main>
   <!-- HERO — ảnh AI, tiêu đề, giá, đếm ngược, khan hiếm, CTA -->
   <section class="hero">
-    <img class="hero-img" src="assets/hero.jpg" alt="Hộp Trà Dưỡng Nhan An Nhiên và ly trà thảo mộc">
+    <div class="slider" id="slider">
+      <div class="slides">
+        <img src="assets/hero.jpg" alt="Hộp Trà Dưỡng Nhan An Nhiên và ly trà thảo mộc" class="slide active">
+        <img src="assets/slide-4.jpg" alt="Mâm thảo mộc: kỷ tử, táo đỏ, hoa hồng, long nhãn, đường phèn" class="slide">
+        <img src="assets/slide-2.jpg" alt="Hộp quà trà thảo mộc mở nắp, các gói trà bên trong" class="slide">
+        <img src="assets/slide-3.jpg" alt="Ly trà vàng với táo đỏ, kỷ tử và hoa cúc" class="slide">
+      </div>
+      <button class="slider-arrow prev" id="slidePrev" aria-label="Ảnh trước">‹</button>
+      <button class="slider-arrow next" id="slideNext" aria-label="Ảnh sau">›</button>
+      <div class="slider-dots" id="slideDots"></div>
+    </div>
+    <div class="thumbs" id="slideThumbs">
+      <img src="assets/hero.jpg" alt="Ảnh 1" data-slide="0" class="thumb active">
+      <img src="assets/slide-4.jpg" alt="Ảnh 2" data-slide="1" class="thumb">
+      <img src="assets/slide-2.jpg" alt="Ảnh 3" data-slide="2" class="thumb">
+      <img src="assets/slide-3.jpg" alt="Ảnh 4" data-slide="3" class="thumb">
+    </div>
     <h1>Trà Dưỡng Nhan An Nhiên</h1>
     <p class="subtitle">Siêu giảm giá Set Trà Dưỡng Nhan Thanh Lọc Cơ Thể — 20 Gói Thảo Mộc</p>
 
@@ -34,11 +50,15 @@
       </div>
     </div>
 
-    <p class="price">
-      <span class="price-now" data-price-now>115.000đ</span>
-      <span class="price-old" data-price-old>175.000đ</span>
-      <span class="price-off" data-price-off>Giảm 34%</span>
-    </p>
+    <div class="price-frame">
+      <p class="price-frame-title">SIÊU SALE GIẢM GIÁ</p>
+      <p class="price">
+        <span class="price-old" data-price-old>175.000đ</span>
+        <span class="price-old-label">giảm còn</span><br>
+        <span class="price-now" data-price-now>115.000đ</span>
+        <span class="price-off blink" data-price-off>Giảm 34%</span>
+      </p>
+    </div>
     <p class="sold">Đã bán <strong data-sold>3,5k</strong> &middot; <span class="viewers"><span class="dot"></span>Đang có <strong data-viewers>34</strong> người thêm vào giỏ hàng!</span></p>
 
     <div class="stock">
@@ -181,11 +201,9 @@
   <p class="disclaimer">Sản phẩm không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
 </footer>
 
-<!-- Nút nổi: Messenger + điện thoại -->
-<div class="float-btns">
-  <a class="float-btn messenger" href="#" data-fanpage-link title="Nhắn Messenger">Messenger</a>
-  <a class="float-btn phone" href="#" data-hotline-link title="Gọi hotline">Gọi ngay</a>
-</div>
+<!-- Nút liên hệ nổi: Facebook bên trái, Zalo bên phải (như mẫu) -->
+<a class="float-btn facebook float-left" href="https://www.facebook.com/hoangtaochiasekienthuc" target="_blank" rel="noopener" data-facebook-link title="Facebook của shop">Facebook</a>
+<a class="float-btn zalo float-right" href="https://zalo.me/0799998458" target="_blank" rel="noopener" data-zalo-link title="Nhắn Zalo">Zalo</a>
 
 <!-- Pop-up mua gần đây -->
 <div class="toast" id="buyToast" hidden>
