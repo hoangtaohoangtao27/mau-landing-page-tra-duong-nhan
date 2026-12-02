@@ -5,6 +5,19 @@ LDP112314 (tổng kết trong `../tong-ket-LDP112314.md`).
 Điểm trung bình bản gốc: 4,33/10 (4 chat box) — kết luận: KHÔNG chạy TikTok Ads
 như bản gốc.
 
+## v3 có gì khác v2 (2026-12-03)
+
+- Slide ảnh đầu trang: 4 ảnh (hero + 3 ảnh AI mới), mũi tên ‹ ›, chấm tròn,
+  thumbnail, tự chạy 4 giây. 2 ảnh dưới giữ nguyên (thanh-phan, pha-tra).
+- Khung giá: nền đỏ viền vàng kiểu mẫu, giữ sạch số v2 (115k / gạch 175k /
+  giảm 34% tính thật — không lấy lại chữ "giảm 53%" sai của mẫu).
+- Hiệu ứng nhấp nháy: nhãn "GIẢM 34%" và nút MUA NGAY nhấp sáng nhẹ.
+- Pop-up người mua: chuyển lên góc trái phía trên (dưới thanh sticky).
+- Nút liên hệ nổi: Facebook bên trái, Zalo bên phải (như mẫu).
+  Liên hệ thật của chủ mẫu: Zalo 0799998458, Facebook
+  facebook.com/hoangtaochiasekienthuc — người tải mẫu về dùng thì thay
+  bằng liên hệ của mình trong `script.js` mục CONFIG.
+
 ## v2 có gì khác v1
 
 v1 sửa P0 nhưng giao diện quá đơn giản. v2 làm lại giao diện bám sát mẫu gốc
@@ -49,7 +62,10 @@ remake-v1/
   README.md    — file này
   LICENSE      — MIT
   assets/
-    hero.jpg        — ảnh hero tạo bằng AI
+    hero.jpg        — ảnh hero tạo bằng AI (slide 1)
+    slide-2.jpg     — hộp quà trà mở nắp, tạo bằng AI (slide 3)
+    slide-3.jpg     — ly trà vàng, tạo bằng AI (slide 4)
+    slide-4.jpg     — mâm thảo mộc, tạo bằng AI (slide 2)
     thanh-phan.jpg  — ảnh 7 vị thảo mộc tạo bằng AI
     pha-tra.jpg     — ảnh pha trà tạo bằng AI
 ```
@@ -64,7 +80,8 @@ Mobile-first: traffic TikTok chủ yếu là mobile.
   Gợi ý P1 (không bắt buộc): tăng ưu đãi combo lên tiết kiệm ≥10–15% để kéo giỏ hàng.
 - `offerEndsAt`: ngày giờ kết thúc ưu đãi thật.
 - `sold`, `viewers`, `stockLeft`, `stockTotal`: số thật của bạn.
-- `hotline`, `shopAddress`, `fanpage`, `fanpageUrl`: điền thông tin thật, xóa placeholder.
+- `hotline`, `shopAddress`, `fanpage`, `fanpageUrl`, `zaloUrl`: điền thông tin thật, xóa placeholder.
+  (Bản v3 đang điền sẵn Zalo 0799998458 + Facebook hoangtaochiasekienthuc của chủ mẫu.)
 - `SAMPLE_REVIEWS`, `SAMPLE_BUYERS`: thay bằng đánh giá / đơn thật. Điểm trung bình tự tính lại.
 - Ảnh sản phẩm: thay file trong `assets/` bằng ảnh thật của bạn (giữ nguyên tên file là xong).
 
@@ -92,6 +109,8 @@ Không hard-code số điện thoại hay token vào file chia sẻ công khai.
 
 ## Phiên bản
 
+- v3.0 — 2026-12-03: slide 4 ảnh, khung giá đỏ viền vàng + nhấp nháy,
+  pop-up người mua góc trái trên, nút Zalo + Facebook thật.
 - v2.0 — 2026-12-02: giao diện bám mẫu gốc + ảnh AI + giữ lại đầy đủ tính năng
   (đếm ngược đồng bộ, tồn kho, pop-up, 2 form, nút nổi), vẫn giữ sửa P0.
 - v1.0 — 2026-12-02: bản làm lại theo P0, giao diện đơn giản (đã thay bằng v2).
