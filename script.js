@@ -20,10 +20,11 @@ const CONFIG = {
   // FORM_ENDPOINT: để trống = bản demo, form không gửi đi đâu.
   // Nối form thật bằng 1 trong 3 cách trong README.md, rồi điền endpoint vào đây.
   formEndpoint: "",
-  hotline: "[Điền số hotline thật của bạn]",
+  hotline: "0799998458",
   shopAddress: "[Điền địa chỉ thật của bạn]",
-  fanpage: "[Điền link fanpage thật của bạn]",
-  fanpageUrl: "#"
+  fanpage: "facebook.com/hoangtaochiasekienthuc",
+  fanpageUrl: "https://www.facebook.com/hoangtaochiasekienthuc",
+  zaloUrl: "https://zalo.me/0799998458"
 };
 
 /* DỮ LIỆU MẪU — thay bằng đánh giá thật của bạn trước khi chạy quảng cáo.
@@ -65,8 +66,37 @@ document.querySelectorAll("[data-ship-note]").forEach((el) => el.textContent = C
 document.querySelectorAll("[data-hotline]").forEach((el) => el.textContent = CONFIG.hotline);
 document.querySelectorAll("[data-address]").forEach((el) => el.textContent = CONFIG.shopAddress);
 document.querySelectorAll("[data-fanpage]").forEach((el) => el.textContent = CONFIG.fanpage);
-document.querySelectorAll("[data-fanpage-link]").forEach((el) => el.href = CONFIG.fanpageUrl);
-document.querySelectorAll("[data-hotline-link]").forEach((el) => el.href = "tel:" + CONFIG.hotline.replace(/[^0-9+]/g, ""));
+document.querySelectorAll("[data-facebook-link]").forEach((el) => el.href = CONFIG.fanpageUrl);
+document.querySelectorAll("[data-zalo-link]").forEach((el) => el.href = CONFIG.zaloUrl);
+
+// Slider ảnh sản phẩm — 4 ảnh, tự chạy 4 giây, bấm mũi tên / chấm / thumbnail để đổi
+const slides = Array.from(document.querySelectorAll(".slides img"));
+const thumbs = Array.from(document.querySelectorAll(".thumbs img"));
+const dotsBox = document.getElementById("slideDots");
+let currentSlide = 0, slideTimer = null;
+slides.forEach((_, i) => {
+  const d = document.createElement("button");
+  d.setAttribute("aria-label", "Ảnh " + (i + 1));
+  if (i === 0) d.classList.add("active");
+  d.addEventListener("click", () => showSlide(i));
+  dotsBox.appendChild(d);
+});
+const dots = Array.from(dotsBox.children);
+function showSlide(i) {
+  currentSlide = (i + slides.length) % slides.length;
+  slides.forEach((s, j) => s.classList.toggle("active", j === currentSlide));
+  thumbs.forEach((t, j) => t.classList.toggle("active", j === currentSlide));
+  dots.forEach((d, j) => d.classList.toggle("active", j === currentSlide));
+  restartSlideTimer();
+}
+function restartSlideTimer() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => showSlide(currentSlide + 1), 4000);
+}
+document.getElementById("slidePrev").addEventListener("click", () => showSlide(currentSlide - 1));
+document.getElementById("slideNext").addEventListener("click", () => showSlide(currentSlide + 1));
+thumbs.forEach((t) => t.addEventListener("click", () => showSlide(+t.dataset.slide)));
+restartSlideTimer();
 
 // Đếm ngược — 1 đồng hồ duy nhất, cập nhật mọi chỗ cùng lúc
 function pad(n) { return String(n).padStart(2, "0"); }
