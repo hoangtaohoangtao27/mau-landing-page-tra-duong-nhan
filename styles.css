@@ -50,6 +50,30 @@ img { max-width: 100%; display: block; }
 /* Hero */
 .hero { text-align: center; }
 .hero-img { width: 100%; border-radius: 12px; }
+
+/* Slider ảnh sản phẩm — 4 ảnh, mũi tên + chấm + thumbnail như mẫu */
+.slider { position: relative; border-radius: 12px; overflow: hidden; }
+.slides img { display: none; width: 100%; }
+.slides img.active { display: block; }
+.slider-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0,0,0,.45); color: #fff; border: 0; border-radius: 50%;
+  width: 40px; height: 40px; font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.slider-arrow.prev { left: 8px; }
+.slider-arrow.next { right: 8px; }
+.slider-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.slider-dots button {
+  width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0;
+  background: rgba(255,255,255,.6); cursor: pointer;
+}
+.slider-dots button.active { background: var(--cta-2); }
+.thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.thumbs img {
+  width: 25%; border-radius: 8px; cursor: pointer; opacity: .6;
+  border: 2px solid transparent; object-fit: cover; aspect-ratio: 1;
+}
+.thumbs img.active { opacity: 1; border-color: var(--red-2); }
 .subtitle { font-weight: 600; margin: 4px 0 16px; }
 .countdown-box { background: #fff; border: 2px solid var(--red-2); border-radius: 12px; padding: 12px; margin: 12px 0; }
 .countdown-label { margin: 0 0 6px; font-weight: 700; color: var(--red); }
@@ -61,9 +85,32 @@ img { max-width: 100%; display: block; }
 }
 .countdown small { font-size: .75rem; margin-top: 2px; }
 .countdown i { font-size: 1.6rem; font-style: normal; color: var(--red); line-height: 1.6; }
-.price-now { font-size: 2.2rem; font-weight: 800; color: var(--red); }
-.price-old { text-decoration: line-through; opacity: .7; margin-left: 8px; }
-.price-off { background: var(--red); color: #fff; border-radius: 6px; padding: 2px 8px; font-weight: 700; margin-left: 8px; }
+/* Khung giá đỏ viền vàng kiểu mẫu — chỉ đổi style, số giữ sạch như v2 */
+.price-frame {
+  background: linear-gradient(160deg, var(--red-2), #6d0a0a);
+  border: 2px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 4px;
+  border-radius: 12px; padding: 16px 14px 20px; margin: 16px 0; color: #FFF7E6;
+}
+.price-frame-title { margin: 0 0 8px; font-weight: 800; font-size: 1.2rem; letter-spacing: .05em; }
+.price-frame .price { margin: 0; }
+.price-now { font-size: 2.4rem; font-weight: 800; color: #fff; }
+.price-old { text-decoration: line-through; opacity: .85; margin-left: 8px; }
+.price-old-label { font-size: .9rem; opacity: .85; }
+.price-off {
+  background: var(--gold); color: var(--red); border-radius: 6px;
+  padding: 4px 12px; font-weight: 800; margin-left: 8px; display: inline-block;
+}
+/* Hiệu ứng nhấp nháy: nhãn giảm giá + nút mua ngay */
+.blink { animation: ribbonPulse 1.2s ease-in-out infinite; }
+@keyframes ribbonPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(245,197,66,0); }
+  50% { transform: scale(1.1); box-shadow: 0 0 16px rgba(245,197,66,.9); }
+}
+.btn-cta { animation: ctaPulse 1.6s ease-in-out infinite; }
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 4px 12px rgba(255,122,0,.4); }
+  50% { box-shadow: 0 4px 26px rgba(255,122,0,.95); }
+}
 .sold { margin: 8px 0; }
 .viewers .dot {
   display: inline-block; width: 9px; height: 9px; border-radius: 50%;
@@ -134,16 +181,18 @@ img { max-width: 100%; display: block; }
 
 /* Footer + nút nổi + toast */
 footer { background: var(--red); color: #fff; padding: 28px 16px; text-align: center; }
-.float-btns { position: fixed; right: 12px; bottom: 12px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
 .float-btn {
+  position: fixed; bottom: 12px; z-index: 30;
   display: block; text-align: center; text-decoration: none; color: #fff;
   font-weight: 700; font-size: .85rem; border-radius: 24px; padding: 10px 14px;
   box-shadow: 0 4px 12px rgba(0,0,0,.3);
 }
-.float-btn.messenger { background: #0084ff; }
-.float-btn.phone { background: #22a447; }
+.float-left { left: 12px; }
+.float-right { right: 12px; }
+.float-btn.facebook { background: #1877f2; }
+.float-btn.zalo { background: #0068ff; }
 .toast {
-  position: fixed; left: 12px; bottom: 12px; z-index: 30;
+  position: fixed; left: 12px; top: 64px; z-index: 30;
   background: #fff; border-left: 4px solid var(--red); border-radius: 10px;
   box-shadow: 0 4px 16px rgba(0,0,0,.3); padding: 10px 32px 10px 14px;
   max-width: 300px;
