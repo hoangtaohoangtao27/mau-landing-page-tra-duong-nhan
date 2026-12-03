@@ -69,7 +69,8 @@ document.querySelectorAll("[data-fanpage]").forEach((el) => el.textContent = CON
 document.querySelectorAll("[data-facebook-link]").forEach((el) => el.href = CONFIG.fanpageUrl);
 document.querySelectorAll("[data-zalo-link]").forEach((el) => el.href = CONFIG.zaloUrl);
 
-// Slider ảnh sản phẩm — 4 ảnh, tự chạy 4 giây, bấm mũi tên / chấm / thumbnail để đổi
+// Slider ảnh sản phẩm — 4 ảnh, tự chạy 5 giây, trượt ngang 0,7 giây như mẫu
+const slidesBox = document.querySelector(".slides");
 const slides = Array.from(document.querySelectorAll(".slides img"));
 const thumbs = Array.from(document.querySelectorAll(".thumbs img"));
 const dotsBox = document.getElementById("slideDots");
@@ -84,14 +85,14 @@ slides.forEach((_, i) => {
 const dots = Array.from(dotsBox.children);
 function showSlide(i) {
   currentSlide = (i + slides.length) % slides.length;
-  slides.forEach((s, j) => s.classList.toggle("active", j === currentSlide));
+  slidesBox.style.transform = "translateX(-" + currentSlide * 100 + "%)";
   thumbs.forEach((t, j) => t.classList.toggle("active", j === currentSlide));
   dots.forEach((d, j) => d.classList.toggle("active", j === currentSlide));
   restartSlideTimer();
 }
 function restartSlideTimer() {
   clearInterval(slideTimer);
-  slideTimer = setInterval(() => showSlide(currentSlide + 1), 4000);
+  slideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
 }
 document.getElementById("slidePrev").addEventListener("click", () => { clearInterval(slideTimer); showSlide(currentSlide - 1); });
 document.getElementById("slideNext").addEventListener("click", () => { clearInterval(slideTimer); showSlide(currentSlide + 1); });
