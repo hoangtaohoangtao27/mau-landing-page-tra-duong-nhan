@@ -1,13 +1,13 @@
-/* Mẫu landing page COD — Trà Dưỡng Nhan (bản làm lại v2)
+/* Mẫu landing page COD — Trà Dưỡng Nhan (bản làm lại v3.1)
    MỌI SỐ HIỂN THỊ ĐỀU DO SCRIPT TÍNH TỪ CONFIG — % giảm, điểm trung bình,
    tiền tiết kiệm, thanh tồn kho, đồng hồ đếm ngược (1 đồng hồ duy nhất,
-   đồng bộ ở mọi chỗ hiển thị — sửa lỗi 2 đồng hồ lệch nhau của bản gốc).
+   đồng bộ ở mọi chỗ hiển thị).
    Thay số trong CONFIG này là đủ, trang tự cập nhật. */
 "use strict";
 
 const CONFIG = {
   price: 115000,            // giá bán 1 hộp (đ)
-  originalPrice: 175000,    // giá gạch — CHỈ DÙNG 1 GIÁ GẠCH DUY NHẤT, phải có bằng chứng giá gốc
+  originalPrice: 175000,    // giá gạch — chỉ dùng 1 giá gạch (giá gốc phải có thật)
   packs: { 1: 115000, 2: 225000, 3: 330000 }, // giá combo — giữ giá gốc; tiền tiết kiệm hiển thị thật (5k/15k)
   sold: "3,5k",             // SỐ MẪU — thay bằng số bán thật của bạn
   viewers: 34,              // SỐ MẪU — thay bằng số người xem thật (hoặc tắt mục này)
