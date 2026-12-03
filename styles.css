@@ -53,8 +53,8 @@ img { max-width: 100%; display: block; }
 
 /* Slider ảnh sản phẩm — 4 ảnh, mũi tên + chấm + thumbnail như mẫu */
 .slider { position: relative; border-radius: 12px; overflow: hidden; }
-.slides img { display: none; width: 100%; }
-.slides img.active { display: block; }
+.slides { display: flex; transition: transform .7s ease; }
+.slides img { flex: 0 0 100%; width: 100%; }
 .slider-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
   background: rgba(0,0,0,.45); color: #fff; border: 0; border-radius: 50%;
@@ -209,6 +209,16 @@ footer { background: var(--red); color: #fff; padding: 28px 16px; text-align: ce
 .float-right { right: 12px; }
 .float-btn.facebook { background: #1877f2; }
 .float-btn.zalo { background: #0068ff; }
+/* Vòng lan tỏa quanh nút nổi — như nút điện thoại của mẫu */
+.float-btn::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid #1877f2; animation: ringPulse 1.7s ease-out infinite; pointer-events: none;
+}
+.float-btn.zalo::after { border-color: #0068ff; }
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
 .toast {
   position: fixed; left: 12px; top: 64px; z-index: 30;
   background: #fff; border-left: 4px solid var(--red); border-radius: 10px;
