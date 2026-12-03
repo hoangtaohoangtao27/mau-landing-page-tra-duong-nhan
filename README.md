@@ -114,6 +114,8 @@ Không hard-code số điện thoại hay token vào file chia sẻ công khai.
 
 ## Phiên bản
 
+- v3.1 — 2026-12-03: thêm vòng lan tỏa quanh nút nổi Facebook/Zalo + slider
+  trượt ngang 0,7 giây, chu kỳ 5 giây (đối chiếu trực tiếp với mẫu live).
 - v3.0 — 2026-12-03: slide 4 ảnh, khung giá đỏ viền vàng + nhấp nháy,
   pop-up người mua góc trái trên, nút Zalo + Facebook thật.
 - v2.0 — 2026-12-02: giao diện bám mẫu gốc + ảnh AI + giữ lại đầy đủ tính năng
